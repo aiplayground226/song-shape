@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.12-dev — M1 local packaging (branch, not released)
+
+- First-run screen titled **What gets installed** (in the zip, optional upstream model fetch, what you install yourself). It does not write storage until you continue, and it is hidden for `?demo=1`.
+- Confirm-and-hash downloader: `tools/models/download_models.py` fetches **Kim Vocal 2** (Kimberley Jensen, MIT) from Hugging Face at pinned commit `ac9b0614ab3cd7f77219e18ba494dfd93956c348`, then SHA-256 checks it. `--confirm` or typing YES is required. A mismatch discards the file. viperx ep_317 is not fetched or offered.
+- `Start-SongShape.cmd` / `tools/launch/Start-SongShape.ps1` and `start-songshape.sh` print the same list and can offer the download. The CPU app still opens if you skip it. CPU rip path carries a clear slow warning.
+- No Stripe and no public product page in this milestone.
+
 All notable changes to Song Shape. Versions follow `MAJOR.MINOR.PATCH`; the app shows its version in the footer and `node cli/songshape.js --help`.
 
 **Credits for bug reports.** Fixes are made by the maintainers on `main` (we don't merge pull requests from forks). When a fix comes from your issue, it is listed here with your GitHub handle, e.g. "Fixed: … (reported by @handle in #12)". Tell us in the issue if you'd rather not be credited.

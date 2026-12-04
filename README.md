@@ -77,13 +77,24 @@ By default Step 2 is faithful: new sections inherit the measured performance of 
 
 **Download Step 1 vocal performance JSON** and **Download Step 2 vocal performance JSON** save, per section, line and word: the reference timing, relative pitch contour, register, holds, dynamics and phrasing, your replacement lyric and the reference line it maps to, and the fitted Suno sheet. New sections are marked `new` with their source section, plus `lift` and what it changed. Hand the file to a reasoning AI to help with tag mapping. No audio is inside, and the reference lyric text is only included if you tick the box. The schema is in [docs/vocal_json_schema.md](docs/vocal_json_schema.md).
 
+## Start and first-run (v0.2.12-dev)
+
+On Windows, double-click **`Start-SongShape.cmd`**. On macOS/Linux, run **`./start-songshape.sh`**. Both print **What gets installed**, and the app shows the same screen on first run. The CPU app works without any model file.
+
+Optional: after you type `YES` (or pass `--confirm` to the script), Song Shape fetches **Kim Vocal 2** by Kimberley Jensen (MIT) from Hugging Face at a pinned revision and SHA-256 checks it. About 871 MB. It is not in the zip. Skip it with `./start-songshape.sh --skip-download`. viperx ep_317 is not offered.
+
+    python3 tools/models/download_models.py --dest /path/to/SongShape_Tools/models --confirm
+    python3 tools/models/download_models.py --dest /path/to/SongShape_Tools/models --check
+
+You install Python, an optional NVIDIA driver, and ffmpeg yourself. If you later run the vocal rip on the CPU, it can take a long time; the app warns you first.
+
 ## Start on Windows: one launcher, tools in one place (fix6)
 
 Double-click **`Start-SongShape.cmd`** in the version folder (for example `D:\SongShape\Song_Shape_v0.2.11-dev`). It finds the shared tools folder **`SongShape_Tools`** next to the version folders (or the folder named by the `SONGSHAPE_TOOLS` environment variable). It reads `songshape-tools.json` there, which holds the paths to python, ffmpeg and the models, checks each tool, prints `found` or `NOT FOUND` with the path, starts the helper and opens the app. **Check helper** in the page lists the same paths. New versions never move the tools: unzip the new version next to `SongShape_Tools` and use its own `Start-SongShape.cmd`. Older versions' launchers do not start the helper. Run `tools\launch\Start-SongShape.ps1 -CheckOnly` to only list the tools. The template for the tools folder is in `tools/launch/` (`songshape-tools.example.json`, `tools-home/`).
 
 ## Get started — no AI, no GPU, no server
 
-1. Extract this ZIP to a local folder. On Windows, double-click `Start-SongShape.cmd`; elsewhere, open `index.html` in your browser.
+1. Extract this ZIP to a local folder. On Windows, double-click `Start-SongShape.cmd`; on macOS/Linux, run `./start-songshape.sh` (or open `index.html`). The first-run screen lists what gets installed. Continue to use the CPU app without downloading any model.
 2. Click **Open audio (.wav / .mp3)** and load the authorized reference lead-vocal recording. WAV and MP3 are decoded locally by your browser's built-in decoder (no libraries, nothing uploaded). Try **Load demo tone** (WAV) or **Load demo MP3**, or open `demo/fictional_tone.mp3` yourself. Paste the **reference lyrics** into the first Lyrics box and **your new lyrics** into My new lyrics.
 3. To save time, click **Estimate remaining words (rough)**. This puts estimated lyric word markers on the timeline; **it does not recognize words or guarantee their boundaries**. A better option for each known line is to select a loop on the time ruler, then click **Estimate next line in loop**. Review and move anchors to your ear's correct timing.
 4. Click **Analyze full local lead audio + add measured contour**. This uses local CPU frequency analysis and overlays an editable **computer-measured** draft. A user-made expressive trace is separate. If a phrase is wrong (or music/harmony is being tracked instead), manually redraw it in **Trace** mode. Frequency measurements alone do not determine emotional vocal delivery.

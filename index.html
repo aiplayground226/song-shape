@@ -9,6 +9,35 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+
+  <div id="first-run-install" class="first-run" hidden>
+    <div class="first-run-card" role="dialog" aria-modal="true" aria-labelledby="first-run-title">
+      <h2 id="first-run-title">What gets installed</h2>
+      <p>Song Shape runs on your computer. Your songs stay there. Nothing is uploaded to us.</p>
+      <h3>In the download folder</h3>
+      <ul>
+        <li>The Song Shape app, the Start launcher, and the local helper scripts.</li>
+        <li>License notices for Song Shape and for the optional models it can fetch.</li>
+      </ul>
+      <h3>Downloaded during setup, from the original host, only after you say yes</h3>
+      <ul>
+        <li><strong>Kim Vocal 2</strong> (Mel-Band RoFormer) by Kimberley Jensen, <strong>MIT</strong> license. About 871 MB, fetched from Hugging Face at a pinned revision (<code>ac9b0614ab3cd7f77219e18ba494dfd93956c348</code>), then SHA-256 checked. Credit: Kimberley Jensen.</li>
+        <li>This file is <em>not</em> in the zip. The CPU app works without it. It is used later for the optional vocal rip on your machine.</li>
+      </ul>
+      <h3>You install yourself (we do not bundle these)</h3>
+      <ul>
+        <li>Python 3.10–3.12, if you want the local helper.</li>
+        <li>An NVIDIA driver, if you want the rip to run on a GPU.</li>
+        <li>ffmpeg (an LGPL-only build is recommended). We do not ship it.</li>
+      </ul>
+      <p class="first-run-warn"><strong>Slow on CPU:</strong> if you later run the vocal rip on the CPU instead of an NVIDIA GPU, it can take a long time. The app will warn you again before that job starts.</p>
+      <p class="first-run-note">To fetch Kim Vocal 2 after you accept the MIT license, run <code>python3 tools/models/download_models.py --dest &lt;your models folder&gt; --confirm</code> (the Start script will offer this).</p>
+      <div class="first-run-actions">
+        <button type="button" class="primary" id="btn-first-run-continue">Continue to the CPU app</button>
+      </div>
+    </div>
+  </div>
+
   <div id="app">
     <header class="header">
       <div class="titles">
@@ -20,6 +49,7 @@
         </p>
         <p class="credit brand">Song Shape, a free tool from AI Playground. <a class="brand-link" href="https://www.aiplayground.spot/music-master" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">See MTA Music Master</a></p>
         <p class="credit">Ben / AI Playground LLC - Mr. Bard / ChatGpt - GrokBot</p>
+        <p class="credit"><button type="button" class="linkish" id="btn-what-gets-installed">What gets installed</button></p>
       </div>
       <div class="header-actions">
         <div class="cluster">
@@ -479,6 +509,7 @@
   <script src="js/render.js"></script>
   <script src="js/demo-data.js"></script>
   <script src="js/demo-mp3.js"></script>
+  <script src="js/first-run.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -214,7 +214,7 @@ test('fix6 Extend: the page wires the panel and the AI keeps section style lines
 test('fix6: one launcher uses the shared SongShape_Tools config and lists each tool',()=>{
  const cmd=fs.readFileSync(path.join(__dirname,'../Start-SongShape.cmd'),'utf8');assert(/tools\\launch\\Start-SongShape\.ps1/.test(cmd));
  const ps=fs.readFileSync(path.join(__dirname,'../tools/launch/Start-SongShape.ps1'),'utf8');assert(/^[\x00-\x7f]*$/.test(ps),'ASCII only for Windows PowerShell 5.1');
- ['SongShape_Tools','songshape-tools.json','NOT FOUND','TORCH_HOME','SS_FFMPEG','955717e8-8726e21a.th','wav2vec2_fairseq_base_ls960_asr_ls960.pth','CheckOnly','127.0.0.1'].forEach(k=>assert(ps.includes(k),k));
+ ['SongShape_Tools','songshape-tools.json','NOT FOUND','TORCH_HOME','SS_FFMPEG','MelBandRoformer.ckpt','download_models.py','What gets installed','wav2vec2_fairseq_base_ls960_asr_ls960.pth','CheckOnly','127.0.0.1'].forEach(k=>assert(ps.includes(k),k));
  const ex=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/launch/songshape-tools.example.json'),'utf8'));['python','ffmpeg','torch_home','work_dir'].forEach(k=>assert(k in ex,k));
  const app=fs.readFileSync(path.join(__dirname,'../js/app.js'),'utf8');assert(/NOT FOUND: /.test(app)&&/helper-tools/.test(app));
 });

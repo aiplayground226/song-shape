@@ -1,0 +1,21 @@
+{
+  "_about": "Pinned upstream models Song Shape may fetch at install, after the user confirms. Weights are not in the git repo. Hashes are SHA-256 of the raw file.",
+  "allowed_initial_hosts": ["huggingface.co"],
+  "allowed_redirect_host_suffixes": [".huggingface.co", ".hf.co"],
+  "models": [
+    {
+      "id": "kim-vocal-2",
+      "name": "Kim Vocal 2 (Mel-Band RoFormer)",
+      "author": "Kimberley Jensen",
+      "license": "MIT",
+      "license_url": "https://huggingface.co/KimberleyJSN/melbandroformer/tree/ac9b0614ab3cd7f77219e18ba494dfd93956c348",
+      "credit": "Kimberley Jensen",
+      "repo": "KimberleyJSN/melbandroformer",
+      "revision": "ac9b0614ab3cd7f77219e18ba494dfd93956c348",
+      "filename": "MelBandRoformer.ckpt",
+      "url": "https://huggingface.co/KimberleyJSN/melbandroformer/resolve/ac9b0614ab3cd7f77219e18ba494dfd93956c348/MelBandRoformer.ckpt",
+      "sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+      "size": 913106900
+    }
+  ]
+}

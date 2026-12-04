@@ -16,3 +16,7 @@ desktop.ini
 .env.*
 # Python caches from the local helper
 __pycache__/
+# Installer-downloaded model weights (fetched from upstream, never committed)
+SongShape_Tools/
+tools/models/downloaded/
+*.ckpt
